@@ -27,4 +27,4 @@ jobs:
             - name: run springboot app (with timeout)
               run: |
                 echo "Starting springboot hello world app..."
-                timeout 20s mvn spring-boot:run || echo "app started successfully (terminated by timeout 20s)"
+                timeout 20s mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=0 || echo "app started successfully (terminated by timeout 20s)"
