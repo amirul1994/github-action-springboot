@@ -39,11 +39,8 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <mainClass>com.example.helloworld.HelloWorldApplication</mainClass>
-                </configuration>
+                <!-- Remove the configuration section - Spring Boot will auto-detect main class -->
             </plugin>
         </plugins>
     </build>
-
 </project>

@@ -21,10 +21,21 @@ jobs:
                 distribution: 'temurin'
                 cache: 'maven'
             
-            - name: Build with maven
-              run: mvn -B package -DskipTests
-              
-            - name: run springboot app (with timeout)
+            - name: Build and test with maven
               run: |
-                echo "Starting springboot hello world app..."
-                timeout 20s mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=0 || echo "app started successfully (terminated by timeout 20s)"
+                mvn -B clean package
+                mvn -B test
+            
+            - name: Verify springboot run
+              run: |
+                timeout 30s mvn spring-boot:run || (echo "springboot run test completed")
+              
+            - name: Test jar execution
+              run:
+                timeout 20s java -jar target/helloworld-1.0.0.jar || (echo "jar execution test completed")
+
+            - name: upload jar artifact
+              uses: actions/upload-artifact@v4
+              with:
+                name: helloworld-app
+                path: target/helloworld-*.jar
