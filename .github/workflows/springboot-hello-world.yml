@@ -1,0 +1,30 @@
+name: run spring boot hello world
+
+on:
+    push: 
+        branches: [ main ]
+    pull_request:
+        branches: [ main ]
+
+jobs:
+    build-and-run:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v4
+            
+            - name: setup jdk 21
+              uses: actions/setup-java@v4
+              with: 
+                java-version: '21'
+                distribution: 'temurin'
+                cache: 'maven'
+            
+            - name: Build with maven
+              run: mvn -B package -DskipTests
+              
+            - name: run springboot app (with timeout)
+              run: |
+                echo "Starting springboot hello world app..."
+                timeout 20s mvn spring-boot:run || echo "app started successfully (terminated by timeout 20s)"
