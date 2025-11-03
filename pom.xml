@@ -16,8 +16,8 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.4</version> <!-- Compatible with Java 21 -->
-        <relativePath/>
+        <version>3.3.4</version>
+        <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
     <properties>
@@ -38,6 +38,10 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Explicitly specify the main class to avoid 'Unable to find main class' error -->
+                    <mainClass>com.example.helloworld.HelloWorldApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>
